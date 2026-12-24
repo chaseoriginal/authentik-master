@@ -30,7 +30,7 @@ services:
         constraints:
         - node.labels.deployment.target.authentik == true
       restart_policy:
-        condition: on-failure
+        condition: any
   redis:
     image: redis:alpine@sha256:09160599abd229764c0fb44cb6be640294e1d360a54b19985ab4843dcf2d90f1
     command:
@@ -50,7 +50,7 @@ services:
         constraints:
         - node.labels.deployment.target.authentik == true
       restart_policy:
-        condition: on-failure
+        condition: any
   server:
     image: ghcr.io/goauthentik/server:2026.8.5
     command: server
@@ -91,7 +91,7 @@ services:
         constraints:
         - node.labels.deployment.target.authentik == true
       restart_policy:
-        condition: on-failure
+        condition: any
   worker:
     image: ghcr.io/goauthentik/server:2026.8.5
     command: worker
@@ -120,4 +120,4 @@ services:
         constraints:
         - node.labels.deployment.target.authentik == true
       restart_policy:
-        condition: on-failure
+        condition: any
